@@ -221,10 +221,31 @@
         <i data-lucide="camera" class="w-6 h-6 lg:w-8 lg:h-8"></i>
     </div>
 
-    <!-- Tempat Countdown Hari -->
-    <div id="countdown-temu3" class="mb-2">
-        <span id="cd-hari-temu3" class="font-display text-4xl lg:text-5xl text-kocak-teal leading-none">00</span>
-        <span class="font-body text-[10px] sm:text-xs font-bold text-gray-500 uppercase block mt-1">Hari Lagi</span>
+<!-- Tempat Countdown Lengkap -->
+    <div id="countdown-temu3" class="mb-3 flex justify-center items-center space-x-2 lg:space-x-3">
+        <!-- Hari -->
+        <div class="flex flex-col items-center">
+            <span id="cd-hari-temu3" class="font-display text-3xl lg:text-4xl text-kocak-teal leading-none">00</span>
+            <span class="font-body text-[10px] font-bold text-gray-500 uppercase mt-1">Hari</span>
+        </div>
+        <span class="font-display text-xl text-kocak-teal pb-4">:</span>
+        <!-- Jam -->
+        <div class="flex flex-col items-center">
+            <span id="cd-jam-temu3" class="font-display text-3xl lg:text-4xl text-kocak-teal leading-none">00</span>
+            <span class="font-body text-[10px] font-bold text-gray-500 uppercase mt-1">Jam</span>
+        </div>
+        <span class="font-display text-xl text-kocak-teal pb-4">:</span>
+        <!-- Menit -->
+        <div class="flex flex-col items-center">
+            <span id="cd-menit-temu3" class="font-display text-3xl lg:text-4xl text-kocak-teal leading-none">00</span>
+            <span class="font-body text-[10px] font-bold text-gray-500 uppercase mt-1">Menit</span>
+        </div>
+        <span class="font-display text-xl text-kocak-teal pb-4">:</span>
+        <!-- Detik -->
+        <div class="flex flex-col items-center">
+            <span id="cd-detik-temu3" class="font-display text-3xl lg:text-4xl text-kocak-teal leading-none">00</span>
+            <span class="font-body text-[10px] font-bold text-gray-500 uppercase mt-1">Detik</span>
+        </div>
     </div>
     
     <!-- Teks Ucapan -->
@@ -412,12 +433,18 @@ function startCountdown() {
         const now = new Date().getTime();
         const distance = targetDate - now;
 
-        // Kalkulasi waktu khusus untuk hari
+        // Kalkulasi waktu lengkap untuk hari, jam, menit, dan detik
         const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
         // Jika waktu belum habis, tampilkan angkanya
         if (distance > 0) {
             document.getElementById("cd-hari-temu3").innerText = days.toString().padStart(2, '0');
+            document.getElementById("cd-jam-temu3").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("cd-menit-temu3").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("cd-detik-temu3").innerText = seconds.toString().padStart(2, '0');
         } else {
             // Jika waktu sudah lewat (Hari H)
             clearInterval(interval);
